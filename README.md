@@ -33,6 +33,14 @@ woran es lag.
 - **Geführter Einstieg** in 13 Schritten, der auf echte Handlungen reagiert
 - **Handbuch** mit 23 Kapiteln, dessen Zahlen aus dem Regelwerk gelesen werden
 
+## Social Reward
+
+imperWARtor läuft auch in der Social-Reward-App (Spieleplattform mit der virtuellen Währung SRC). Die Anbindung steckt in `src/plattform.ts`, das SDK liegt unverändert in `src/vendor/social-reward-sdk/`.
+
+- Wird das Spiel direkt geöffnet (GitHub Pages, Datei), ist die Plattform aus und alles läuft wie bisher.
+- In der Plattform meldet das Spiel neue Erfolge (`achievement`), erfüllte Zielvorgaben (`mission_complete`) und gewonnene Partien (`game_won`). Wie viele SRC es dafür gibt, legt der Server fest (Admin → Spiele → Belohnungsregeln). Im Sandkasten gibt es keine Belohnungen.
+- Die Stärke des eigenen Reiches geht an die Rangliste der Plattform.
+
 ## Bauen
 
 ```bash

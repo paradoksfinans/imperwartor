@@ -7,7 +7,7 @@
  * nächsten Besuch die neue Fassung, ohne offline auf dem Trockenen zu sitzen.
  */
 
-const LAGER = 'imperwartor-202611151031';
+const LAGER = 'imperwartor-202612111108';
 const DATEIEN = [
   './',
   './index.html',
