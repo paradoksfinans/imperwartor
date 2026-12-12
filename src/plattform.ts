@@ -14,6 +14,8 @@ import { init, type SocialRewardClient } from './vendor/social-reward-sdk/index.
 import type { GameState } from './core/types';
 import { powerScore } from './core/rules';
 
+// Only accept the Social Reward host app (web, iOS, Android); the local dev host only when the game itself runs locally.
+const HOST_ORIGINS: string[] = ['https://play.socialrewardcoin.com', 'capacitor://localhost', 'https://localhost'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:5173'] : []);
 let sr: SocialRewardClient | null = null;
 let melden: (text: string) => void = () => {};
 
@@ -89,7 +91,7 @@ export function rangliste(s: GameState, sofort = false): void {
 export async function plattformStarten(meldung: (text: string) => void): Promise<void> {
   melden = meldung;
   try {
-    sr = await init({ timeout: 3000 });
+    sr = await init({ timeout: 3000, hostOrigins: HOST_ORIGINS });
   } catch {
     sr = null;
     return;
