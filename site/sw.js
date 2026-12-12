@@ -7,7 +7,7 @@
  * nächsten Besuch die neue Fassung, ohne offline auf dem Trockenen zu sitzen.
  */
 
-const LAGER = 'imperwartor-202612121724';
+const LAGER = 'imperwartor-202612121733';
 const DATEIEN = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
       .then((namen) => Promise.all(
-        namen.filter((n) => n !== LAGER).map((n) => caches.delete(n)),
+        namen.filter((n) => n.startsWith('imperwartor-') && n !== LAGER).map((n) => caches.delete(n)),
       ))
       .then(() => self.clients.claim()),
   );
