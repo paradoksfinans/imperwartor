@@ -35,6 +35,7 @@ import {
   importState, loadGame, saveGame,
 } from './core/save';
 import { scenarios } from './data/index';
+import { plattformPruefen, plattformStarten } from './plattform';
 
 import { MapView, MAP_FILTERS, type MapFilterId, type SelectionMode } from './ui/map';
 import { PANEL_TABS, gebietsAnsicht, kopfleiste, panelInhalt, type PanelId } from './ui/panels';
@@ -188,6 +189,8 @@ function geruestVerwerfen(): void {
 
 function zeichne(): void {
   document.documentElement.dataset.thema = app.thema === 'hell' ? 'hell' : 'dunkel';
+  // Social Reward: Neues (Erfolge, Vorgaben, Sieg) seit dem letzten Zeichnen melden
+  if (app.spiel) plattformPruefen(app.spiel);
 
   if (app.bildschirm === 'menue') {
     karte = null;
@@ -1028,6 +1031,8 @@ function start(): void {
 
 try {
   start();
+  // Social Reward: verbindet sich nur, wenn das Spiel in der Social-Reward-App laeuft
+  void plattformStarten((text) => { melde(text); zeichneMeldung(); });
 } catch (e) {
   wurzel.innerHTML = `<div class="menue"><div class="menue-innen">
     <h1>Startfehler</h1>
